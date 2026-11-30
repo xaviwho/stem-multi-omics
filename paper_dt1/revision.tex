@@ -1020,10 +1020,13 @@ D52: $\mu = 25.08 \pm 0.25$, $n = 2$; log$_{2}$ LFQ scale).
   training.
   \textit{(ii)} The only fitted preprocessing on $Pr$ (its
   min-max bounds) uses training trajectories only.
-  \textit{(iii)} The $P$/$D$ bounds are two fixed constants per
-  axis computed without stage labels over all 161,584 cells; a
-  fixed monotone rescaling applied identically to every split
-  cannot carry label information from test to training data.
+  \textit{(iii)} The $P$/$D$ bounds are fixed, label-free constants
+  computed from all 161,584 untreated cells, including cells that
+  contribute to held-out trajectories. Thus, this preprocessing is
+  transductive with respect to the cell population, although it uses
+  no stage labels or fitted test outcomes. We retain these published
+  bounds to reproduce the baseline; this should not be interpreted as
+  a strictly inductive evaluation of the normalization step.
   What is shared between training and test trajectories by
   design is the stage-level proteomic distribution of
   Eq.~\eqref{eq:prsample}: every trajectory's $Pr$ at a given
