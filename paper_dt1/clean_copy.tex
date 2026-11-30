@@ -1216,28 +1216,6 @@ differences within each model family\lang{;} Cohen's $d_{z}$ is
 reported as the paired effect size, and Holm--Bonferroni
 correction is applied across the three model families.
 
-\begin{revblock}{R2.9,R1.4}
-  \textbf{Independence of seeds and choice of test:}
-  Within a seed, the 2D and 3D models share the same split and
-  the same trajectories, so the two MAEs form a natural pair and
-  the per-seed difference removes split-to-split variation; this
-  is why a paired test is used. Across seeds the draws are made
-  with independent random streams, but the runs are not fully
-  independent observations: they reuse the same 200 $(P, D)$
-  trajectories, the same proteomic statistics, and overlapping
-  training sets. The Wilcoxon signed-rank test was chosen
-  because it does not assume the 20 paired differences are
-  normally distributed, which cannot be checked reliably at
-  $n = 20$. Its $p$-values should therefore be read as evidence
-  that the 2D$\to$3D difference is robust to the random choices
-  of the pipeline (split, $Pr$ draw, initialisation), not as
-  inference about new biological samples or new datasets.
-  To report the size of the effect with its uncertainty, a 95\%
-  confidence interval for the mean paired MAE difference and for
-  the relative change is also computed by percentile bootstrap
-  over seeds (10,000 resamples, seeds resampled in pairs).
-\end{revblock}
-
 \begin{figure*}[!htbp]
   \centering
   \includegraphics[width=0.70\linewidth]{images/fig2_2d_vs_3d.png}
@@ -1263,6 +1241,28 @@ correction is applied across the three model families.
       Eq.~\eqref{eq:prsample}.}}
   \label{fig:scatter}
 \end{figure*}
+
+\begin{revblock}{R2.9,R1.4}
+  \textbf{Independence of seeds and choice of test:}
+  Within a seed, the 2D and 3D models share the same split and
+  the same trajectories, so the two MAEs form a natural pair and
+  the per-seed difference removes split-to-split variation; this
+  is why a paired test is used. Across seeds the draws are made
+  with independent random streams, but the runs are not fully
+  independent observations: they reuse the same 200 $(P, D)$
+  trajectories, the same proteomic statistics, and overlapping
+  training sets. The Wilcoxon signed-rank test was chosen
+  because it does not assume the 20 paired differences are
+  normally distributed, which cannot be checked reliably at
+  $n = 20$. Its $p$-values should therefore be read as evidence
+  that the 2D$\to$3D difference is robust to the random choices
+  of the pipeline (split, $Pr$ draw, initialisation), not as
+  inference about new biological samples or new datasets.
+  To report the size of the effect with its uncertainty, a 95\%
+  confidence interval for the mean paired MAE difference and for
+  the relative change is also computed by percentile bootstrap
+  over seeds (10,000 resamples, seeds resampled in pairs).
+\end{revblock}
 
 \subsubsection{Permutation nulls}
 
