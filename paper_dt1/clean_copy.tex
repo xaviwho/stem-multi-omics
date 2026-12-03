@@ -1334,6 +1334,25 @@ state then rests on \rev{AC}{Task~B and on the stage information
   that $Pr$ adds}, not on Task~A capacity. This decomposition is
 reported explicitly rather than left implicit.
 
+\subsubsection{Sensitivity ablations}
+\label{sec:ablations}
+
+Two ablations interrogate key design choices
+(Figure~\ref{fig:pipeline}, Layer~4 ablations box).
+\textit{(i)} \textbf{Deterministic $Pr$}: each trajectory
+cell receives the exact stage mean ($\sigma = 0$), testing
+whether the stochastic sampling in \rev{AC}{Eq.~\eqref{eq:prsample}}
+introduces or removes signal beyond the per-stage marginal.
+\textit{(ii)} \textbf{4D $+ K_{t}$}: a transcript-derived
+kinase-pathway activity score is added as a fourth state
+dimension, computed as the mean log-normalised expression
+of 13 canonical MAPK and PI3K/AKT target genes
+(\textit{FOS, JUN, EGR1, DUSP1, DUSP6, MYC, CCND1,
+  FOXO3, BCL2, MDM2, CDKN1A, GSK3B, TSC2})
+on the Jerber transcriptome~\cite{jerber2021population}.
+This tests whether a transcript-derived phospho-pathway
+proxy adds value beyond the measured 3D state.
+
 \begin{figure*}[!htbp]
   \centering
   \includegraphics[width=0.80\linewidth]{images/fig3_correlations.png}
