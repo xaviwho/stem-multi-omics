@@ -27,10 +27,10 @@
 %% Reviewer tags hidden; to show them again use:
 %% \newcommand{\rtag}[1]{\textsuperscript{\textcolor{red}{\textbf{#1}}}}
 \newcommand{\rtag}[1]{}
-\newcommand{\rev}[2]{\rtag{#1}\textcolor{red}{#2}}
-\newenvironment{revblock}[1]{\par\color{red}\rtag{#1}\ignorespaces}{\par}
-%% \lang{text}  language correction (R1.15, R2.25): red, untagged
-\newcommand{\lang}[1]{\textcolor{red}{#1}}
+\newcommand{\rev}[2]{\rtag{#1}#2}
+\newenvironment{revblock}[1]{\par\rtag{#1}\ignorespaces}{\par}
+%% \lang{text}  language correction (R1.15, R2.25): untagged
+\newcommand{\lang}[1]{#1}
 
 \journal{Computer Methods and Programs in Biomedicine}
 
