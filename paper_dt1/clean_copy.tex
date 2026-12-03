@@ -25,12 +25,12 @@
 %% \begin{revblock}{R1.2} ... \end{revblock}   tagged red block
 %%                        (paragraphs, equations, lists)
 %% Reviewer tags hidden; to show them again use:
-%% \newcommand{\rtag}[1]{\textsuperscript{\textcolor{black}{\textbf{#1}}}}
+%% \newcommand{\rtag}[1]{\textsuperscript{\textcolor{red}{\textbf{#1}}}}
 \newcommand{\rtag}[1]{}
-\newcommand{\rev}[2]{\rtag{#1}#2}
-\newenvironment{revblock}[1]{\par\rtag{#1}\ignorespaces}{\par}
-%% \lang{text}  language correction (R1.15, R2.25): untagged
-\newcommand{\lang}[1]{#1}
+\newcommand{\rev}[2]{\rtag{#1}\textcolor{red}{#2}}
+\newenvironment{revblock}[1]{\par\color{red}\rtag{#1}\ignorespaces}{\par}
+%% \lang{text}  language correction (R1.15, R2.25): red, untagged
+\newcommand{\lang}[1]{\textcolor{red}{#1}}
 
 \journal{Computer Methods and Programs in Biomedicine}
 
@@ -50,7 +50,7 @@
   %   country={South Korea}}
 
   \begin{abstract}
-    \color{black}
+    \color{red}
     \rtag{R1.1,R2.1,R1.14}Transcriptomic digital twins of stem cell
     differentiation omit the protein layer, where drug targets act.
     This study constructs and validates a proteomics-integrated
@@ -561,7 +561,7 @@ modification.
 \begin{figure*}[!htbp]
   \centering
   \includegraphics[width=0.90\linewidth]{images/fig_pr_replicates.png}
-  \caption{\rtag{R2.11}\textcolor{black}{%
+  \caption{\rtag{R2.11}\textcolor{red}{%
       \textbf{Individual proteomic CTRL replicates at each stage.}
       Columns show the four $\mathcal{G}_{Pr}$ markers and the
       replicate-level $Pr$ score on the $\log_{2}(1+\text{LFQ})$
@@ -680,7 +680,7 @@ proteins TH, DDC, ALDH1A1, and COMT.
 \end{revblock}
 
 \begin{table}[!htbp]
-  \color{black}
+  \color{red}
   \caption{\rtag{R2.10}Correspondence between transcriptomic and
     proteomic stages. $n$ is the number of cells (scRNA-seq) or of
     CTRL biological replicates (proteomics) at each stage.}
@@ -706,7 +706,7 @@ proteins TH, DDC, ALDH1A1, and COMT.
 \end{table}
 
 \begin{table*}[!htbp]
-  \color{black}
+  \color{red}
   \caption{\rtag{R2.5}Canonical CTRL proteomic replicates: sample
     label, stage assignment, number of replicates $n$ in the
     stage, per-marker abundance
@@ -1023,7 +1023,11 @@ D52: $\mu = 25.08 \pm 0.25$, $n = 2$; log$_{2}$ LFQ scale).
   training.
   \textit{(ii)} The only fitted preprocessing on $Pr$ (its
   min-max bounds) uses training trajectories only.
-  \textit{(iii)} The $P$/$D$ bounds are fixed, label-free constants computed from all 161,584 untreated cells, including cells that contribute to held-out trajectories. Thus, this preprocessing is transductive with respect to the cell population, although it uses no stage labels or fitted test outcomes. We retain these published
+  \textit{(iii)} The $P$/$D$ bounds are fixed, label-free constants
+  computed from all 161,584 untreated cells, including cells that
+  contribute to held-out trajectories. Thus, this preprocessing is
+  transductive with respect to the cell population, although it uses
+  no stage labels or fitted test outcomes. We retain these published
   bounds to reproduce the baseline; this should not be interpreted as
   a strictly inductive evaluation of the normalization step.
   What is shared between training and test trajectories by
@@ -1165,7 +1169,7 @@ averaged across state dimensions:
 %
 \begin{equation}
   \text{MAE} =
-    \frac{1}{n\textcolor{black}{k}}
+    \frac{1}{n\textcolor{red}{k}}
     \sum_{i=1}^{n}
     \bigl\lVert \mathbf{s}^{(i)}_{52} -
                 \hat{\mathbf{s}}^{(i)}_{52} \bigr\rVert_{1}
@@ -1246,7 +1250,7 @@ correction is applied across the three model families.
 \end{figure*}
 
 \begin{revblock}{R2.9,R1.4}
-  \textbf{Independence of seeds and choice of test:}
+  \textbf{Independence of seeds and choice of test.}
   Within a seed, the 2D and 3D models share the same split and
   the same trajectories, so the two MAEs form a natural pair and
   the per-seed difference removes split-to-split variation; this
@@ -1266,6 +1270,7 @@ correction is applied across the three model families.
   the relative change is also computed by percentile bootstrap
   over seeds (10,000 resamples, seeds resampled in pairs).
 \end{revblock}
+
 
 \subsubsection{Permutation nulls}
 
@@ -1334,25 +1339,6 @@ state then rests on \rev{AC}{Task~B and on the stage information
   that $Pr$ adds}, not on Task~A capacity. This decomposition is
 reported explicitly rather than left implicit.
 
-\subsubsection{Sensitivity ablations}
-\label{sec:ablations}
-
-Two ablations interrogate key design choices
-(Figure~\ref{fig:pipeline}, Layer~4 ablations box).
-\textit{(i)} \textbf{Deterministic $Pr$}: each trajectory
-cell receives the exact stage mean ($\sigma = 0$), testing
-whether the stochastic sampling in \rev{AC}{Eq.~\eqref{eq:prsample}}
-introduces or removes signal beyond the per-stage marginal.
-\textit{(ii)} \textbf{4D $+ K_{t}$}: a transcript-derived
-kinase-pathway activity score is added as a fourth state
-dimension, computed as the mean log-normalised expression
-of 13 canonical MAPK and PI3K/AKT target genes
-(\textit{FOS, JUN, EGR1, DUSP1, DUSP6, MYC, CCND1,
-  FOXO3, BCL2, MDM2, CDKN1A, GSK3B, TSC2})
-on the Jerber transcriptome~\cite{jerber2021population}.
-This tests whether a transcript-derived phospho-pathway
-proxy adds value beyond the measured 3D state.
-
 \begin{figure*}[!htbp]
   \centering
   \includegraphics[width=0.80\linewidth]{images/fig3_correlations.png}
@@ -1367,8 +1353,6 @@ proxy adds value beyond the measured 3D state.
       within each stage (Eq.~\eqref{eq:prsample})}.}
   \label{fig:corr}
 \end{figure*}
-\section{Results}
-\label{sec:results}
 
 \subsubsection{Sensitivity ablations}
 \label{sec:ablations}
@@ -1402,6 +1386,8 @@ proxy adds value beyond the measured 3D state.
 %%  RESULTS
 %% ============================================================
 
+\section{Results}
+\label{sec:results}
 
 % -----------------------------------------------------------------
 \subsection{\textbf{State space characterisation}}
@@ -1486,7 +1472,7 @@ per-stage Spearman $\rho$ matrices among $(P, D, Pr)$ with
 bootstrapped 95\% confidence intervals ($n = 1{,}000$ resamples).
 At every stage, all pairwise correlations involving $Pr$ have
 confidence intervals straddling zero ($|\rho| \leq 0.08$)\rev{AC}{;
-  this is expected by construction (see below) and shows that the
+  this is expected by construction (see above) and shows that the
   assembled state introduces no spurious within-stage coupling.
   The} between-stage $Pr$ gradient --- not
 within-stage cross-modal coupling --- is what separates the
@@ -1676,17 +1662,17 @@ demonstrate.
       & $0.0627 \pm 0.0047$ & $0.0655 \pm 0.0063$ & $0.0670 \pm 0.0054$ \\
       $\Delta$ MAE
       & $-0.0279$ & $-0.0285$ & $-0.0256$ \\
-      \textcolor{black}{\rtag{R1.4}95\% CI}
-      & \textcolor{black}{$[-0.0289, -0.0269]$} & \textcolor{black}{$[-0.0306, -0.0263]$}
-      & \textcolor{black}{$[-0.0282, -0.0231]$} \\
+      \textcolor{red}{\rtag{R1.4}95\% CI}
+      & \textcolor{red}{$[-0.0289, -0.0269]$} & \textcolor{red}{$[-0.0306, -0.0263]$}
+      & \textcolor{red}{$[-0.0282, -0.0231]$} \\
       $\Delta$\%
       & $-31\%$ & $-30\%$ & $-28\%$ \\
-      \textcolor{black}{\rtag{R1.4}95\% CI}
-      & \textcolor{black}{$[-31.0, -30.6]\%$} & \textcolor{black}{$[-31.9, -28.8]\%$}
-      & \textcolor{black}{$[-29.8, -25.6]\%$} \\
-      \textcolor{black}{\rtag{R1.4}3D better}
-      & \textcolor{black}{20/20 seeds} & \textcolor{black}{20/20 seeds}
-      & \textcolor{black}{20/20 seeds} \\
+      \textcolor{red}{\rtag{R1.4}95\% CI}
+      & \textcolor{red}{$[-31.0, -30.6]\%$} & \textcolor{red}{$[-31.9, -28.8]\%$}
+      & \textcolor{red}{$[-29.8, -25.6]\%$} \\
+      \textcolor{red}{\rtag{R1.4}3D better}
+      & \textcolor{red}{20/20 seeds} & \textcolor{red}{20/20 seeds}
+      & \textcolor{red}{20/20 seeds} \\
       $d_{z}$
       & $-12.04$ & $-5.49$ & $-4.31$ \\
       $p_{\text{Holm}}$
@@ -1937,7 +1923,7 @@ in subsequent work.
         \rev{R2.24}{Throughput, gas, chain ID, bytecode size and
           confirmation}} \\
       \multicolumn{2}{l}{%
-        \textcolor{black}{depth: Supplementary Table~S1.}}
+        \textcolor{red}{depth: Supplementary Table~S1.}}
     \end{tabular}}
 \end{table}
 
