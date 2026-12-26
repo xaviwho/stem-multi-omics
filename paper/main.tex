@@ -1,4 +1,4 @@
-     %% ICT Express — two-column, 6-page target
+%% Computer Methods and Programs in Biomedicine
 %% Template: elsarticle 5p (two-column, Times)
 \documentclass[5p,times,twocolumn]{elsarticle}
 
@@ -14,7 +14,7 @@
 \usepackage{balance}
 \usepackage{hyperref}
 
-\journal{CMPB}
+\journal{Computer Methods and Programs in Biomedicine}
 
 \begin{document}
 
@@ -35,33 +35,39 @@
 
 
 \begin{abstract}
-Biomedical prediction models are often developed before testing whether the
-underlying data satisfy the assumptions required for the modelling task. This
-study introduces a control-paired gate framework for evaluating such
-assumptions before model development. Each gate specifies a statistic,
-pre-defined decision threshold, and paired control measured through an
-identical analytical pipeline and at the same sample size, allowing absence of
-signal to be distinguished from insufficient analytical sensitivity. The
-framework evaluates four prerequisites for perturbation-response modelling:
-response reproducibility, prediction-target sensitivity, transferable
-measurement space, and informativeness of the conditioning signal. We
-demonstrate the approach using population-scale induced pluripotent stem
-cell-derived dopaminergic neuron data relevant to Parkinson's disease drug
-discovery. Three of the four assumptions fail. Donor-level rotenone response
-does not reproduce across independent differentiations
-(intra-class correlation $=-0.255$), whereas a developmental phenotype
-measured through the same pipeline reproduces strongly ($0.817$). A canonical
-dopaminergic marker composite is insensitive to perturbation because opposing
-gene-level responses cancel during aggregation. The transferable
-perturbation-response space is reduced to 35 genes under biologically and
-analytically constrained filtering. Structural similarity shows negligible
-global coupling with transcriptional response ($\Gamma=0.0128$), despite
-coherent responses within mechanistic classes and stronger associations among
-near-analogues. These results constrain donor-resolved prediction,
-marker-composite targets, and structure-conditioned generalisation in the
-examined system. More broadly, the proposed framework provides a reproducible
-computational procedure for determining whether biomedical prediction tasks
-are supported by the available data before model selection and training.
+\noindent\textbf{Background and Objective:} Models that predict how cells
+respond to drugs are usually built before checking whether the data support
+the prediction task. This study proposes a control-paired gate framework that
+tests such assumptions before model development, applied to stem cell-derived
+dopaminergic neurons used in Parkinson's disease drug discovery.
+
+\noindent\textbf{Methods:} Each gate fixes a statistic and threshold before
+computation and pairs the test with a control measured through the same
+pipeline at the same sample size, separating absence of signal from
+insufficient sensitivity. Four assumptions were tested on 1,027,398
+single-cell transcriptomes from 215 donor lines, a chemical
+perturbation library, and independent rotenone signatures: response
+reproducibility, target sensitivity, shared measurement space, and
+informativeness of chemical structure. Statistics were intra-class
+correlation with bootstrap intervals, permutation tests, a one-sided
+equivalence bound, standardised effect sizes, and Spearman correlation.
+
+\noindent\textbf{Results:} Three of four assumptions failed. Donor-level
+rotenone response did not reproduce across independent differentiations
+(intra-class correlation $-0.255$, 95\% confidence interval $-0.62$ to
+$-0.12$; permutation $p=0.147$), whereas differentiation efficiency measured
+identically did ($0.817$; $0.58$ to $0.93$). A six-marker dopaminergic
+composite was insensitive to treatment (effect size $-0.039$) because opposing
+gene-level changes cancelled. Only 35 genes were transferable from the
+chemical library. Structural similarity was negligibly correlated with
+transcriptional response ($0.0128$; $0.009$ to $0.019$), although compounds
+sharing a mechanism responded coherently.
+
+\noindent\textbf{Conclusions:} Here, prediction is supported only at
+population level, composite markers are unsuitable targets, and
+structure-based transfer does not generalise across mechanisms. The framework
+offers a reproducible pre-training check of whether a prediction task is
+supported.
 \end{abstract}
 
 \begin{keyword}
@@ -156,36 +162,7 @@ size. A negative finding is admitted only where the control is recovered, since
 the control is what separates absence of signal from absence of sensitivity.
 The requirement is the contribution: it converts a null result from an assertion
 into a measurement, and no existing feasibility or benchmarking framework
-imposes it. The
-contributions are as follows.
-
-\begin{enumerate}
-\item \textbf{A control-paired gate protocol} for testing modelling
-assumptions before development, in which thresholds are fixed prior to
-observation and every negative finding is anchored to a paired control measured through the same pipeline.
-
-\item \textbf{Empirical determination of the aggregation level.} Perturbation
-response does not reproduce across independent differentiations of the same
-cell line ($\rho_\mathrm{I}=-0.255$), whereas a developmental phenotype
-measured identically does ($\rho_\mathrm{I}=0.817$), bounding prediction to the
-population average.
-
-\item \textbf{Two constraints on the prediction target.} Marker-set composites
-cancel opposing component shifts and are invalid targets under perturbation;
-and the space transferable from a bulk chemical reference is 35 genes rather
-than the several hundred implied by permissive detection thresholds, excluding
-the dopaminergic identity axis entirely.
-
-\item \textbf{Bounds on structure-conditioned transfer.} Structural similarity
-predicts transcriptional response among near-analogues but not across
-mechanistic classes ($\Gamma = 0.0128$), although mechanistic class is itself
-transcriptionally coherent, locating the failure in the mapping from structure
-to mechanism rather than from mechanism to response.
-\end{enumerate}
-
-
-
-\section{Related Works}
+imposes it.
 
 \subsection{\textbf{Digital Twins and Perturbation-Aware Modelling of Cellular Systems}}
 
@@ -202,17 +179,8 @@ three-dimensional state $\mathbf{s}_t = [P_t, D_t, Pr_t]$
 \cite{kanu2026cmpb}. Both operate exclusively on unperturbed trajectories and
 therefore cannot represent pharmacological intervention.
 
-A parallel literature models perturbation response directly rather than
-developmental progression. Early approaches learned latent-space arithmetic to
-transfer a perturbation effect between cell types \cite{lotfollahi2019scgen}.
-The compositional perturbation autoencoder (CPA) subsequently introduced an
-explicitly disentangled representation in which perturbation, dose, and
-covariate embeddings are composed additively, enabling prediction at unseen
-dose--covariate combinations \cite{lotfollahi2023predicting}. Related formulations cast
-the problem as optimal transport between control and perturbed populations
-\cite{bunne2023learning}, or exploit graph structure over genes to generalise
-to unseen genetic perturbations \cite{roohani2024predicting}. These methods share a
-common experimental setting that differs from the present one: prediction is
+The perturbation-response methods reviewed above share a common
+experimental setting that differs from the present one: prediction is
 made at a single timepoint from a matched control population of the same cell
 type, and the systems studied are proliferating cancer or immune lines rather
 than a staged differentiation process.
@@ -242,22 +210,8 @@ defined by differentiation stage rather than by a matched control.
 
 \subsection{\textbf{Evaluation Protocols and the Baseline Problem}}
 
-Reported gains in perturbation prediction have recently been subjected to
-systematic re-examination. A comparison of five foundation models and two
-additional deep learning methods against deliberately simple baselines found that
-none outperformed a ``no change'' model predicting control expression, or an
-additive model summing individual log fold changes; for unseen perturbations, no
-method exceeded the mean of the training perturbations
-\cite{ahlmann2025deep}. Complementary benchmarking efforts report that
-model rankings are unstable under changes of evaluation metric, and that a
-substantial fraction of perturbation effects in commonly used corpora fall below
-reliability thresholds \cite{wu2026perturbench}. A
-counter-argument holds that control-referenced and unweighted reconstruction
-metrics reward mode collapse, and that metrics weighted toward differentially
-expressed genes discriminate more sharply between trivial and informative
-predictors \cite{mejia2025diversity}.
-
-This concern is not confined to perturbation modelling. Prior work by the present
+Beyond the benchmark comparisons summarised above, the baseline problem is
+not confined to perturbation modelling. Prior work by the present
 authors demonstrated that a reported Transformer advantage over linear baselines
 in single-cell differentiation forecasting arose entirely from train--test
 leakage, and that all model families were statistically equivalent under a
@@ -309,12 +263,32 @@ differentiation system is not established a priori: donor-resolved prediction is
 only meaningful if the response is itself reproducible at donor level, which has
 not previously been tested. The present work addresses each of these within a
 single evaluation framework.
-%% ============================================================
-%%  LIST OF ABBREVIATIONS
-%%  Place after the abstract and before the Introduction,
-%%  or after keywords depending on journal template.
-%%  elsarticle: place before \section{Introduction}
-%% ============================================================
+
+The contributions of this work are as follows.
+
+\begin{enumerate}
+\item \textbf{A control-paired gate protocol} for testing modelling
+assumptions before development, in which thresholds are fixed prior to
+observation and every negative finding is anchored to a paired control measured through the same pipeline.
+
+\item \textbf{Empirical determination of the aggregation level.} Perturbation
+response does not reproduce across independent differentiations of the same
+cell line ($\rho_\mathrm{I}=-0.255$), whereas a developmental phenotype
+measured identically does ($\rho_\mathrm{I}=0.817$), bounding prediction to the
+population average.
+
+\item \textbf{Two constraints on the prediction target.} Marker-set composites
+cancel opposing component shifts and are invalid targets under perturbation;
+and the space transferable from a bulk chemical reference is 35 genes rather
+than the several hundred implied by permissive detection thresholds, excluding
+the dopaminergic identity axis entirely.
+
+\item \textbf{Bounds on structure-conditioned transfer.} Structural similarity
+predicts transcriptional response among near-analogues but not across
+mechanistic classes ($\Gamma = 0.0128$), although mechanistic class is itself
+transcriptionally coherent, locating the failure in the mapping from structure
+to mechanism rather than from mechanism to response.
+\end{enumerate}
 
 \begin{figure*}[!htbp]
   \centering
@@ -335,7 +309,7 @@ Outcomes are reported in Section~\ref{sec:results}.}
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Symbols used throughout Section 3.}
+\caption{Symbols used throughout Section~\ref{sec:methods}.}
 \begin{tabular}{ll}
 \hline
 Symbol & Definition \\
@@ -364,7 +338,8 @@ $\mathcal{M}$ & Mitochondrial compound class, $|\mathcal{M}|=10$ \\
 \hline
 \end{tabular}
 \end{table}
-\section{Methodology}
+\section{Methods}
+\label{sec:methods}
 
 \subsection{\textbf{Study design}}
 \label{sec:design}
@@ -700,7 +675,7 @@ observed estimate.
   \bottomrule
   \end{tabular}}
   \begin{minipage}{\linewidth}\footnotesize
-  Units are complete (donor, pool) combinations at $n_{\min}=10$ cells in each of the four contexts. \emph{In units} counts donors contributing at least one complete unit; \emph{Repl.\ donors} are those with $\geq 2$ units in distinct pools --- the independent unit for every interval in Table~\ref{tab:repro}. Attrition (cells $\rightarrow$ cells in contexts $\rightarrow$ cells in units $\rightarrow$ units $\rightarrow$ donors $\rightarrow$ replicated donors): 1,027,398 $\rightarrow$ 1,027,398 $\rightarrow$ 901,624 $\rightarrow$ 156 $\rightarrow$ 135 $\rightarrow$ 21. Context assignment discards no cells, since every cell carries a timepoint and a treatment. The chain closes: 21 of the 135 donors contribute two units and none more, so $114 + 2\times21 = 156$. Fernandes et al.\ supplies the rotenone and tunicamycin signatures $\mathcal{R}$ and $\mathcal{T}$ used in Section~4.4; the remaining columns do not apply to it. $^{\ast}$For the differentiation dataset, units are complete (donor, pool) combinations; for L1000 the column reports Level 5 signatures.
+  Units are complete (donor, pool) combinations at $n_{\min}=10$ cells in each of the four contexts. \emph{In units} counts donors contributing at least one complete unit; \emph{Repl.\ donors} are those with $\geq 2$ units in distinct pools --- the independent unit for every interval in Table~\ref{tab:repro}. Attrition (cells $\rightarrow$ cells in contexts $\rightarrow$ cells in units $\rightarrow$ units $\rightarrow$ donors $\rightarrow$ replicated donors): 1,027,398 $\rightarrow$ 1,027,398 $\rightarrow$ 901,624 $\rightarrow$ 156 $\rightarrow$ 135 $\rightarrow$ 21. Context assignment discards no cells, since every cell carries a timepoint and a treatment. The chain closes: 21 of the 135 donors contribute two units and none more, so $114 + 2\times21 = 156$. Fernandes et al.\ supplies the rotenone and tunicamycin signatures $\mathcal{R}$ and $\mathcal{T}$ used in Section~\ref{sec:res-genespace}; the remaining columns do not apply to it. $^{\ast}$For the differentiation dataset, units are complete (donor, pool) combinations; for L1000 the column reports Level 5 signatures.
   \end{minipage}
 \end{table*}
 
@@ -944,13 +919,8 @@ distinguishable shift. A six-marker mean in which two components are effectively
 absent and two move in opposition is structurally insensitive to a
 reconfiguration its own constituents record clearly.
 
-This carries a direct methodological consequence. A marker-set composite is a
-valid descriptor of differentiation stage, for which its components covary, but
-not of perturbation response, for which they need not. Any state variable used
-as a prediction target under perturbation requires the per-component
-decomposition reported here rather than the composite alone.
-
 \subsection{\textbf{The transferable gene space is small and predominantly downward}}
+\label{sec:res-genespace}
 
 \begin{table}[!htbp]
   \centering
@@ -1211,6 +1181,50 @@ rather than generalisation, and would report success under an evaluation that
 never withholds a mechanistic class. Holding out the class, not the compound,
 is what distinguishes the two.
 
+The $G_2$ result carries a direct methodological consequence. A marker-set composite is a
+valid descriptor of differentiation stage, for which its components covary, but
+not of perturbation response, for which they need not. Any state variable used
+as a prediction target under perturbation requires the per-component
+decomposition reported here rather than the composite alone.
+
+\subsection{\textbf{Comparison with previous studies}}
+
+The reproducibility result can be read against the original analysis of the
+same resource. Jerber et al.\ reported that differentiation efficiency is a
+cell-intrinsic property that replicates across pools ($R=0.75$, $n=35$)
+\cite{jerber2021population}. The present analysis recovers that phenotype at a
+higher value through the same units ($\rho_\mathrm{I}=0.817$), but finds that
+the rotenone response, which the original study used as an expression
+quantitative trait locus mapping context rather than as a donor-level
+phenotype, does not behave as a trait of the line. The marker-composite result
+parallels the finding of Fernandes et al.\ that dopaminergic subtypes differ in
+their sensitivity to the same stressors \cite{fernandes2020single}: averaging
+over markers, like averaging over subtypes, can conceal responses of opposite
+sign.
+
+For transfer, scGen, the compositional perturbation autoencoder and chemCPA
+evaluate generalisation to held-out compounds, largely between transcriptionally
+proximate cancer lines \cite{lotfollahi2019scgen, lotfollahi2023predicting,
+hetzel2022predicting}, and related generative models follow the same design
+\cite{yu2025perturbnet}. The leave-one-class-out result reported here indicates
+that such evaluations should also withhold whole mechanistic classes. This is
+consistent with recent benchmarks in which no method exceeded the training-mean
+predictor on unseen perturbations \cite{ahlmann2025deep}, in which rankings
+depend on the evaluation metric and simple architectures remain competitive
+\cite{wu2026perturbench, radig2026scarchon}, and in which unweighted metrics
+reward mode collapse \cite{mejia2025diversity}. The present contribution is to
+move part of this scrutiny before model training.
+
+Finally, the requirement that thresholds be fixed in advance and that every
+negative finding carry a paired control responds to documented leakage and
+analytic flexibility in machine-learning-based science \cite{kapoor2023leakage,
+hullman2022worst, simmons2011false}, including the leakage previously identified
+by the present authors in differentiation forecasting \cite{kanu2026leakage},
+and to calls for informative negative results in machine learning
+\cite{karl2024position, curry2025ending}. Equivalence testing
+\cite{lakens2017equivalence} allows such a negative finding to be stated as a
+bound rather than as a failure to reject.
+
 \subsection{\textbf{Limitations}}
 
 The findings are bounded in three ways. The case comprises one resource and one
@@ -1266,7 +1280,7 @@ otherwise have been discovered only after the corresponding model had been
 built. This is the sense in which the protocol guides construction rather than
 merely licensing or refusing it.
 
-\section{Conclusion}
+\subsection{\textbf{Conclusions}}
 
 This work tested four assumptions that precede any perturbation model, under a
 protocol in which each statistic and threshold was fixed before computation and
@@ -1299,18 +1313,24 @@ and the control-pairing requirement transfers directly to any setting in which a
 model is to be built on an untested assumption. Its value is greatest where the
 cost of discovering an unsupported premise after development is highest, which
 in perturbation modelling is the common case.
-%%────────────────────────────────────────────────────────────────────
-\section*{Acknowledgment}
+\section*{Acknowledgements}
 
-%%────────────────────────────────────────────────────────────────────
-This work was partly supported by Innovative Human Resource Development for Local Intellectualization program through the IITP grant funded by the Korea government (MSIT) (IITP-2026-RS-2020-II201612, 33\%) and by Priority Research Centers Program through the NRF funded by the MEST (2018R1A6A1A03024003, 33\%) and by the MSIT, Korea, under the ITRC support program (IITP-2026-RS-2024-00438430, 34\%),  and the Regional Innovation System \& Education (RISE) (Regional Growth Innovation LAB) program through the Gyeongbuk RISE Center, funded by the Ministry of Education (MOE) and the Gyeongsangbuk-do, Republic of Korea (2025-rise-15-105).
+\paragraph{\textbf{Ethical approval}} This study analysed only publicly
+available, de-identified data from previously published studies
+\cite{jerber2021population, subramanian2017next, fernandes2020single}; the
+collection of those data was approved and consented in the original studies. No
+new human or animal data were generated, and no additional ethical approval was
+required.
 
+\paragraph{\textbf{Funding}} This work was partly supported by Innovative Human Resource Development for Local Intellectualization program through the IITP grant funded by the Korea government (MSIT) (IITP-2026-RS-2020-II201612, 33\%) and by Priority Research Centers Program through the NRF funded by the MEST (2018R1A6A1A03024003, 33\%) and by the MSIT, Korea, under the ITRC support program (IITP-2026-RS-2024-00438430, 34\%),  and the Regional Innovation System \& Education (RISE) (Regional Growth Innovation LAB) program through the Gyeongbuk RISE Center, funded by the Ministry of Education (MOE) and the Gyeongsangbuk-do, Republic of Korea (2025-rise-15-105).
+
+\paragraph{\textbf{Competing interests}} The authors declare that they have no
+known competing financial interests or personal relationships that could have
+appeared to influence the work reported in this paper.
 
 \small
 \bibliographystyle{elsarticle-num}
 \vspace{-0.3cm}
 \bibliography{newref}
 \vspace{-0.3cm}
-\end{document}
-
 \end{document}
